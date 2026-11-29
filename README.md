@@ -15,7 +15,7 @@ tags:
 
 # heb_rivok: better Hebrew models for Tesseract
 
-**[Article with examples](https://rivoklabs.com/research/tesseract-hebrew?ref=readme-tesseract)** · [GitHub release](https://github.com/RivoksLab/tesseract-heb-rivok/releases/tag/v2.0) · [Hugging Face](https://huggingface.co/Rivok/tesseract-heb-rivok)
+**[Article with examples](https://rivoklabs.com/research/tesseract-hebrew?ref=readme-tesseract)** · [Hebrew OCR benchmark: 11 free engines compared](https://rivoklabs.com/research/hebrew-ocr-benchmark?ref=readme-tesseract) · [GitHub release](https://github.com/RivoksLab/tesseract-heb-rivok/releases/tag/v2.0) · [Hugging Face](https://huggingface.co/Rivok/tesseract-heb-rivok)
 
 Two drop-in Tesseract 5 models for printed Hebrew, fine-tuned by
 [Rivok Labs](https://rivoklabs.com/?ref=readme-tesseract) from Google's own Hebrew models:
