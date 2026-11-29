@@ -210,6 +210,16 @@ whole pages read by Ubuntu's `heb` and by `heb_rivok`, default settings.
 - **1.0.1** (2026-11-07): `heb_rivok` lays pages out right to left, so pages with columns come out in the right order (see Limits). Only its character list changed.
 - **1.0** (2026-11-07): first release.
 
+## Used by
+
+- [**Otzaria**](https://github.com/Otzaria/Otzaria_Website), the open-source Jewish library
+  ([otzaria.org](http://www.otzaria.org/)): the book editor on its website runs `heb_rivok_lite`
+  in the browser with tesseract.js, so the page images stay on the user's machine. In their own
+  test on 44 lines from 8 Otzaria scans, word errors fell from 24.6% to 9.4%
+  ([commit](https://github.com/Otzaria/Otzaria_Website/commit/4a8d6b8)).
+
+Using these models somewhere? Open an issue and we'll add you.
+
 ## Licence and credits
 
 - **Licence:** Apache-2.0, the same as the models they are built on.
