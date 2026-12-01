@@ -17,15 +17,10 @@ tags:
 
 **[Article with examples](https://rivoklabs.com/research/tesseract-hebrew?ref=readme-tesseract)** · [Hebrew OCR benchmark: 11 free engines compared](https://rivoklabs.com/research/hebrew-ocr-benchmark?ref=readme-tesseract) · [GitHub release](https://github.com/RivoksLab/tesseract-heb-rivok/releases/tag/v2.0) · [Hugging Face](https://huggingface.co/Rivok/tesseract-heb-rivok)
 
-Two drop-in Tesseract 5 models for printed Hebrew, fine-tuned by
-[Rivok Labs](https://rivoklabs.com/?ref=readme-tesseract) from Google's own Hebrew models:
-
-- **`heb_rivok`**: Hebrew, English and digits in one model, with niqqud. Fine-tuned from Google's
-  `script/Hebrew` (tessdata_best). The more accurate of the two; start here.
-- **`heb_rivok_lite`**: Hebrew and digits, with niqqud, fine-tuned from Google's standard `heb`
-  (tessdata_best). About as fast as the standard Hebrew model; use it with `+eng` for English.
-
-Using `heb_rivok` in a project or product? We'd love to hear about it: [ronen@rivoklabs.com](mailto:ronen@rivoklabs.com).
+heb_rivok makes Tesseract 5 read printed Hebrew better, with nothing new to install: each model is
+one file that you copy next to Tesseract's own, and it works wherever Tesseract does, OCRmyPDF and
+Paperless-ngx included. It is for anyone who runs Tesseract on Hebrew: modern documents, old books
+and vowelled text (niqqud).
 
 **Version 2.0** reads old print and vowelled text (niqqud) far better than the Google models it was
 fine-tuned from, and modern documents better too. On 1,087 lines from four Hebrew books printed between
@@ -34,8 +29,12 @@ fine-tuned from, and modern documents better too. On 1,087 lines from four Hebre
 vowel marks, against 56%. Ubuntu's `heb`, the smaller model most people have installed, gets 11.3% and
 23%. See [Results](#results) and [Changes](#changes).
 
-Each model is one file: no new software, and it works wherever Tesseract does, OCRmyPDF and
-Paperless-ngx included.
+Two models, fine-tuned by [Rivok Labs](https://rivoklabs.com/?ref=readme-tesseract) from Google's own Hebrew models:
+
+- **`heb_rivok`**: Hebrew, English and digits in one model, with niqqud. Fine-tuned from Google's
+  `script/Hebrew` (tessdata_best). The more accurate of the two; start here.
+- **`heb_rivok_lite`**: Hebrew and digits, with niqqud, fine-tuned from Google's `heb`
+  (tessdata_best). About as fast as Ubuntu's `heb`; use it with `+eng` for English.
 
 ## Quick start
 
@@ -218,7 +217,8 @@ whole pages read by Ubuntu's `heb` and by `heb_rivok`, default settings.
   test on 44 lines from 8 Otzaria scans, word errors fell from 24.6% to 9.4%
   ([commit](https://github.com/Otzaria/Otzaria_Website/commit/4a8d6b8)).
 
-Using these models somewhere? Open an issue and we'll add you.
+Using these models in a project or product? We'd love to hear about it: open an issue or write to
+[ronen@rivoklabs.com](mailto:ronen@rivoklabs.com), and we'll add you here.
 
 ## Licence and credits
 
