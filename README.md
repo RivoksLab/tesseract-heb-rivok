@@ -290,6 +290,9 @@ whole pages read by Ubuntu's `heb` and by `heb_rivok`, default settings.
   in the browser with tesseract.js, so the page images stay on the user's machine. In their own
   test on 44 lines from 8 Otzaria scans, word errors fell from 24.6% to 9.4%
   ([commit](https://github.com/Otzaria/Otzaria_Website/commit/4a8d6b8)).
+- [**Otzar Seforim**](https://github.com/dakulefsky/PDF) ([live app](https://dakulefsky.github.io/PDF/)):
+  a browser PDF reader for studying seforim. Its Hebrew OCR runs `heb_rivok` in the browser with
+  tesseract.js.
 
 Using these models in a project or product? We'd love to hear about it: open an issue or write to
 [ronen@rivoklabs.com](mailto:ronen@rivoklabs.com), and we'll add you here.
