@@ -22,6 +22,8 @@ Version 2.0 was also trained on:
 - modern Hebrew text from Hebrew Wikipedia (CC BY-SA 4.0, Hebrew Wikipedia contributors), vowelled
   with dicta-il/dictabert-large-char-menaked (CC BY 4.0, Dicta).
 
+Version 2.1 is version 2.0 with a built-in configuration (training/2.1/); it adds no training data.
+
 The exact documents and source files are listed in training/v2/. The training lines themselves
 are published as the dataset Rivok/tesseract-heb-rivok-v2-lines on Hugging Face (CC BY-SA 4.0,
 with the credits above).

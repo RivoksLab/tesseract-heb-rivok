@@ -19,12 +19,12 @@ import subprocess
 import sys
 from pathlib import Path
 
-__version__ = "2.0.1"
+__version__ = "2.1.0"
 
 #: Model name -> (model version, SHA-256 of the shipped integer ("fast") file).
 MODELS = {
-    "heb_rivok": ("2.0", "09ef1830f3393c590791abf9c18deca14450c8e5d3b556249d63b0183cf7a426"),
-    "heb_rivok_lite": ("2.0", "59da073ad0bca9449fa5a965996e49d0e2bee3c17e8b0b4e2769d67a7ce34c40"),
+    "heb_rivok": ("2.1", "18a701d0b4c34d09350f977e6e273ef509395f256cdef10f22ac8c2842622cad"),
+    "heb_rivok_lite": ("2.1", "c349313a2b8cf99731998527678bcf35774f15ad4903e0a08283e32c9d992de2"),
 }
 
 _HERE = Path(__file__).resolve().parent

@@ -15,12 +15,18 @@ tags:
 
 # heb_rivok: better Hebrew models for Tesseract
 
-**[Article with examples](https://rivoklabs.com/research/tesseract-hebrew?ref=readme-tesseract)** · [Hebrew OCR benchmark: 11 free engines compared](https://rivoklabs.com/research/hebrew-ocr-benchmark?ref=readme-tesseract) · [GitHub release](https://github.com/RivoksLab/tesseract-heb-rivok/releases/tag/v2.0) · [Hugging Face](https://huggingface.co/Rivok/tesseract-heb-rivok)
+**[Article with examples](https://rivoklabs.com/research/tesseract-hebrew?ref=readme-tesseract)** · [Hebrew OCR benchmark: 11 free engines compared](https://rivoklabs.com/research/hebrew-ocr-benchmark?ref=readme-tesseract) · [GitHub release](https://github.com/RivoksLab/tesseract-heb-rivok/releases/tag/v2.1) · [Hugging Face](https://huggingface.co/Rivok/tesseract-heb-rivok)
 
 heb_rivok makes Tesseract 5 read printed Hebrew better, with nothing new to install: each model is
 one file that you copy next to Tesseract's own, and it works wherever Tesseract does, OCRmyPDF and
 Paperless-ngx included. It is for anyone who runs Tesseract on Hebrew: modern documents, old books
 and vowelled text (niqqud).
+
+**Version 2.1** (2026-12-10) keeps lines that Tesseract used to throw away before the model saw
+them: lines dense with vowel marks, as in prayer books, the Bible and poetry. Tesseract's noise
+filter takes such lines for specks; 2.1 turns it off inside the model file, so `-l heb_rivok` is all
+it takes. The network is the same as 2.0's. On the vowelled 1885 Selichot, read line by line
+(`--psm 7`, float file, Tesseract 5.5.0), the character error rate fell from 66% to 9%. See [Version 2.1](#version-21).
 
 **Version 2.0** reads old print and vowelled text (niqqud) far better than the Google models it was
 fine-tuned from, and modern documents better too. On 1,087 lines from four Hebrew books printed between
@@ -54,17 +60,78 @@ Or with pip: `pip install tesseract-heb-rivok`, then
 `tesseract page.png out --tessdata-dir "$(python -m tesseract_heb_rivok)" -l heb_rivok`.
 
 - **No `+eng` with `heb_rivok`.** English is already in the model.
-- **Line crops:** use `--psm 13` for crops that hold one line, not `--psm 7` (see Limits).
+- **Put our model first** when you combine languages: `-l heb_rivok_lite+eng`, not
+  `eng+heb_rivok_lite` (and `heb_rivok+deu`, not `deu+heb_rivok`). Tesseract applies the settings
+  built into a model only for the first language (see [Version 2.1](#version-21)).
+- **Vowelled pages with the lite model:** use `heb_rivok_lite` alone, without `+eng`. On vowelled
+  pages, `+eng` wrote Latin letters over vowelled lines in our test.
+- **Line crops:** use `--psm 13` for crops that hold one line (see Limits).
 
-| file | size | use | SHA-256 |
+| file (2.1) | size | use | SHA-256 |
 |---|---:|---|---|
-| `tessdata/heb_rivok.traineddata` | 5.7 MB | recognition (int8) | `09ef1830f3393c590791abf9c18deca14450c8e5d3b556249d63b0183cf7a426` |
-| `tessdata/heb_rivok_lite.traineddata` | 3.5 MB | recognition (int8), with `+eng` | `59da073ad0bca9449fa5a965996e49d0e2bee3c17e8b0b4e2769d67a7ce34c40` |
-| `tessdata_best/heb_rivok.traineddata` | 12.4 MB | the most accurate (float); further fine-tuning | `673a4193be1f77565942a69480f3c28c7de9633f25f1fa318162f18fa258ba1b` |
-| `tessdata_best/heb_rivok_lite.traineddata` | 6.1 MB | further fine-tuning (float) | `3e70e4bdaac955add0cf25f4666ece244795cf7d523f4a4d3dfe52fa1b8b13d5` |
+| `tessdata/heb_rivok.traineddata` | 5.7 MB | recognition (int8) | `18a701d0b4c34d09350f977e6e273ef509395f256cdef10f22ac8c2842622cad` |
+| `tessdata/heb_rivok_lite.traineddata` | 3.5 MB | recognition (int8), with `+eng` | `c349313a2b8cf99731998527678bcf35774f15ad4903e0a08283e32c9d992de2` |
+| `tessdata_best/heb_rivok.traineddata` | 12.4 MB | the most accurate (float); further fine-tuning | `cd408839e5d1a3ac81b0dbd298c25be93f4fc3640110e4a09afcfe83c9a0ec98` |
+| `tessdata_best/heb_rivok_lite.traineddata` | 6.1 MB | further fine-tuning (float) | `821d6cd6209fa6ce72d733b9eda9ef435bd30cac08845f66c04b27818805679e` |
+
+The 2.0 files stay available, unchanged, on the [v2.0 release](https://github.com/RivoksLab/tesseract-heb-rivok/releases/tag/v2.0)
+(SHA-256 under [Changes](#changes)). For fine-tuning, 2.0 and 2.1 are the same network.
 
 The float `heb_rivok` reads vowels a little better than the int8 file (below) at about 1.3× its time
 per line. Use either with `-l heb_rivok`; put the one you want in your tessdata folder.
+
+## Version 2.1
+
+Before the model reads anything, Tesseract analyses the page, and one step of that, a noise filter,
+removes rows of small specks. A line dense with vowel marks (niqqud) and cantillation looks like
+specks to it, so Tesseract dropped the whole line, and the output had an empty line where the text
+was. The model itself reads vowels well. Two settings turn the filter off:
+`-c textord_noise_rejwords=0 -c textord_noise_rejrows=0`. 2.1 builds them into the model file (its
+`config` component), so everyone who uses `-l heb_rivok` gets them: Tesseract, OCRmyPDF, tesseract.js.
+Nothing else changed: the network, character list and word lists are byte for byte those of 2.0, and
+`training/2.1/` turns the 2.0 files into 2.1.
+
+- **It applies only when the model is the first language.** `-l heb_rivok+eng` gets the settings;
+  `-l eng+heb_rivok` does not, and drops the same lines as 2.0.
+- **With 2.0, or any other model,** pass the two `-c` settings yourself.
+
+Measured with Tesseract 5.5.0 (Ubuntu 26.04) on tests from the Results below, each model against
+itself: 2.0 → 2.1. CER, lower is better; in brackets, lines that came back empty.
+
+| test | heb_rivok (float) | heb_rivok (int8) | heb_rivok_lite (float) | heb_rivok_lite (int8) |
+|---|---:|---:|---:|---:|
+| Four old books, 1,087 lines, `--psm 7` | 13.40 → 2.78 (101 → 0) | 13.48 → 3.02 (101 → 0) | 13.99 → 4.84 (101 → 0) | 14.02 → 4.94 (101 → 0) |
+| … of which the vowelled Selichot 1885, 155 lines, `--psm 7` | 66.17 → 8.95 | | | |
+| GlotOCR-bench Hebrew, clean images (`--psm 6`) | 11.05 → 10.24 | 10.85 → 10.03 | 13.72 → 12.98 | 13.17 → 12.42 |
+| GlotOCR-bench Hebrew, "old document" images (`--psm 6`) | 24.55 → 21.76 | 25.03 → 22.63 | 27.37 → 24.97 | 27.80 → 25.61 |
+| Four old books, 1,087 lines, `--psm 13` (as in Results) | 2.64 → 2.64 | 2.73 → 2.73 | 4.67 → 4.67 | 4.79 → 4.79 |
+
+On 65 fully vowelled pages of the 1885 Selichot (none trained on; reference text from Hebrew
+Wikisource, which leaves out running heads, so every engine's numbers are inflated: compare the two
+columns), character error without the vowel marks:
+
+| page mode | heb_rivok 2.0 → 2.1 | pages better / same / worse |
+|---|---:|---:|
+| `--psm 3` (Tesseract's command-line default), float | 29.15 → 23.62 | 39 / 22 / 4 |
+| `--psm 6` (Tesseract's library default, as in tesseract.js), int8 | 47.96 → 11.90 | 65 / 0 / 0 |
+
+- At `--psm 6`, 2.0 lost about a third of the lines of a vowelled page (974 lines output, against
+  1,643 with 2.1). The "worse" pages at `--psm 3` print text that the reference leaves out (a running
+  head, two lines at the foot of a page), which 2.1 now reads.
+- **Unvowelled text:** on our 9 test pages (page by page) and 300 synthetic lines mixing Hebrew and
+  English, 2.1 scored the same as 2.0 with Tesseract 5.5.0. With Tesseract 5.5.5 (float `heb_rivok`)
+  one difference appeared: one junk line at the foot of one page (the 1922 travel book page went from
+  1.3% to 2.1%; the 9-page mean from 1.17% to 1.36%). We did not
+  rerun HaZefira or the private line sets with 2.1.
+- **Other models gain from the same settings,** so compare like with like: Google's tessdata_best
+  `heb` (`+eng` on pages) with the two settings went from 33.47% to 32.14% on GlotOCR "old document"
+  images and from 77.57% to 40.40% on the Selichot lines at `--psm 7`.
+- **Upstream:** the same filter drops dotted Arabic-script lines
+  ([tesseract-ocr/tesseract#4582](https://github.com/tesseract-ocr/tesseract/issues/4582)), and
+  [PR #4638](https://github.com/tesseract-ocr/tesseract/pull/4638) would bring most of those lines back
+  in a future Tesseract release. Built from that PR in our test, Tesseract still dropped 11 of the 155
+  Selichot lines (15.2% CER); with the settings off, none (8.9%). On Tesseract without that fix (5.5.5
+  and earlier, and tesseract.js), 2.1's settings are the whole fix.
 
 ## Results
 
@@ -77,7 +144,7 @@ Ubuntu's `heb`, what most people have installed today (Ubuntu, Debian, Homebrew)
 tessdata_fast model, a smaller, separately trained network (last layer 128 units against 192 in
 tessdata_best `heb`), not an int8 copy of tessdata_best.
 
-**`heb_rivok` 2.0**, fine-tuned from `script/Hebrew`:
+**`heb_rivok` 2.0**, fine-tuned from `script/Hebrew` (on the public tests rerun with 2.1, only GlotOCR changes; see [Version 2.1](#version-21). We did not rerun HaZefira or the private sets with 2.1):
 
 | test | Google `script/Hebrew` (tessdata_best, float) | **heb_rivok 2.0 (float)** | heb_rivok 2.0 (int8) | Ubuntu `heb` (tessdata_fast) |
 |---|---:|---:|---:|---:|
@@ -91,7 +158,7 @@ tessdata_best `heb`), not an int8 copy of tessdata_best.
 | HaZefira: 34 pages, words found (higher is better) | 75.5% | **92.2%** | 92.1% | 67.6% |
 | 209 lines mixing Hebrew and English | 16.4% | **14.4%** | 14.3% | 19.3% |
 
-**`heb_rivok_lite` 2.0**, fine-tuned from `heb`:
+**`heb_rivok_lite` 2.0**, fine-tuned from `heb` (for 2.1, see the note above the first table):
 
 | test | Google `heb` (tessdata_best, float) | **heb_rivok_lite 2.0 (float)** | heb_rivok_lite 2.0 (int8) | Ubuntu `heb` (tessdata_fast) |
 |---|---:|---:|---:|---:|
@@ -185,7 +252,7 @@ whole pages read by Ubuntu's `heb` and by `heb_rivok`, default settings.
 - **Many mixed lines? Try [paddleocr-hebrew](https://github.com/RivoksLab/paddleocr-hebrew).**
   - It is our deep-learning Hebrew OCR. It assembles each line in Hebrew reading order: 3.6% on the same 209 lines.
   - It is much slower on a CPU (about 55 s per page) and fast on an NVIDIA GPU. On old print `heb_rivok` 2.0 is now ahead (HaZefira lines: 4.8% against 9.9%).
-- **`--psm 7` drops some line crops.** Tesseract's line finder throws away crops with an underline or with pieces of the neighbouring lines before the model sees them. `--psm 13` reads them.
+- **`--psm 7` and line crops.** With 2.0, Tesseract threw away 101 of the 1,087 old-book line crops at `--psm 7` before the model saw them (96 of them in the vowelled Selichot); 2.1 keeps every one. `--psm 13`, which skips Tesseract's page analysis, still reads these crops a little better (2.6% against 2.8%, float).
 - **Niqqud:** see Vowels above. Holam haser for vav (U+05BA) comes out as holam (U+05B9); cantillation marks (טעמים) are not read.
 - **Stray vowel marks on text without niqqud:** about one mark every 100 words for `heb_rivok` (the same as Google's `script/Hebrew`) and one every 240 for the lite model (Ubuntu's `heb`: one every 320).
 - **Not trained for:** Rashi script, handwriting, decorative display fonts.
@@ -205,9 +272,16 @@ whole pages read by Ubuntu's `heb` and by `heb_rivok`, default settings.
 
 ## Changes
 
+- **2.1** (2026-12-10): a built-in config turns off Tesseract's noise filter (`textord_noise_rejwords 0`, `textord_noise_rejrows 0`), which dropped lines dense with vowel marks; applies when the model is the first language. The network, character list and word lists are unchanged from 2.0. See [Version 2.1](#version-21).
 - **2.0** (2026-11-13): both models retrained with real old-print lines and much more vowelled text. Old print and niqqud are far better (`heb_rivok` 1.0 → 2.0, int8: four old books 8.1% → 2.7%, HaZefira lines 9.9% → 4.8%, Selichot vowel marks read 50% → 82%); modern documents are about the same. New characters: hataf vowels, qubuts, qamats qatan, meteg, rafe (and, in the lite model, tsere, holam and the shin/sin dots). The float `heb_rivok` is now offered for recognition too. Known regression: two of the seven example documents lose a few characters (Examples).
 - **1.0.1** (2026-11-07): `heb_rivok` lays pages out right to left, so pages with columns come out in the right order (see Limits). Only its character list changed.
 - **1.0** (2026-11-07): first release.
+
+2.0 files ([v2.0 release](https://github.com/RivoksLab/tesseract-heb-rivok/releases/tag/v2.0)), SHA-256:
+`tessdata/heb_rivok` `09ef1830f3393c590791abf9c18deca14450c8e5d3b556249d63b0183cf7a426`,
+`tessdata/heb_rivok_lite` `59da073ad0bca9449fa5a965996e49d0e2bee3c17e8b0b4e2769d67a7ce34c40`,
+`tessdata_best/heb_rivok` `673a4193be1f77565942a69480f3c28c7de9633f25f1fa318162f18fa258ba1b`,
+`tessdata_best/heb_rivok_lite` `3e70e4bdaac955add0cf25f4666ece244795cf7d523f4a4d3dfe52fa1b8b13d5`.
 
 ## Used by
 

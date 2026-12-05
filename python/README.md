@@ -12,8 +12,15 @@ pip install tesseract-heb-rivok
 
 | model | for | version |
 |---|---|---|
-| `heb_rivok` | Hebrew documents with English words and numbers, old print and niqqud. English is in the model, so no `+eng` | 2.0 |
-| `heb_rivok_lite` | Hebrew and niqqud, about as fast as the standard `heb` model; add `+eng` for English | 2.0 |
+| `heb_rivok` | Hebrew documents with English words and numbers, old print and niqqud. English is in the model, so no `+eng` | 2.1 |
+| `heb_rivok_lite` | Hebrew and niqqud, about as fast as the standard `heb` model; add `+eng` for English | 2.1 |
+
+**New in 2.1 (package 2.1.0):** the models turn off Tesseract's noise filter, which threw away lines
+dense with vowel marks (prayer books, the Bible, poetry) before the model saw them. The settings are
+built into the files and apply when our model is the first language: `-l heb_rivok_lite+eng`, not
+`eng+heb_rivok_lite`. The network is the same as 2.0's. On the vowelled 1885 Selichot, read line by
+line (`--psm 7`, Tesseract 5.5.0), `heb_rivok`'s character error rate fell from 66% to 9%. Details:
+[Version 2.1](https://github.com/RivoksLab/tesseract-heb-rivok#version-21).
 
 Using `heb_rivok` in a project or product? We'd love to hear about it: [ronen@rivoklabs.com](mailto:ronen@rivoklabs.com).
 
@@ -84,6 +91,10 @@ not an int8 copy of tessdata_best.
 | [GlotOCR-bench](https://huggingface.co/datasets/cis-lmu/GlotOCR-bench) Hebrew, clean images | 20.7% | **10.9%** | 24.6% | **13.2%** | 21.2% |
 | [HaZefira](https://github.com/omilab/historical_press) newspaper, 4,013 line crops | 14.3% | **4.8%** | 17.7% | **6.3%** | 17.5% |
 
+The table was measured with 2.0. With 2.1, only the GlotOCR row changes among the tests we reran
+(heb_rivok 10.0%, heb_rivok_lite 12.4%; GlotOCR runs at `--psm 6`, where Tesseract's noise filter
+works); we did not rerun HaZefira or the 150 private crops.
+
 Google's `heb` can output only 6 vowel marks (shva, hiriq, segol, patah, qamats, dagesh), so most of
 the lite model's vowel gain is marks it cannot write at all, not marks it misreads.
 
@@ -97,8 +108,8 @@ rerun those numbers.
 
 | file | SHA-256 |
 |---|---|
-| `heb_rivok.traineddata` (5.7 MB) | `09ef1830f3393c590791abf9c18deca14450c8e5d3b556249d63b0183cf7a426` |
-| `heb_rivok_lite.traineddata` (3.5 MB) | `59da073ad0bca9449fa5a965996e49d0e2bee3c17e8b0b4e2769d67a7ce34c40` |
+| `heb_rivok.traineddata` (5.7 MB) | `18a701d0b4c34d09350f977e6e273ef509395f256cdef10f22ac8c2842622cad` |
+| `heb_rivok_lite.traineddata` (3.5 MB) | `c349313a2b8cf99731998527678bcf35774f15ad4903e0a08283e32c9d992de2` |
 
 ## Licence
 
