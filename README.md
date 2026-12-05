@@ -91,8 +91,8 @@ was. The model itself reads vowels well. Two settings turn the filter off:
 Nothing else changed: the network, character list and word lists are byte for byte those of 2.0, and
 `training/2.1/` turns the 2.0 files into 2.1.
 
-- **It applies only when the model is the first language.** `-l heb_rivok+eng` gets the settings;
-  `-l eng+heb_rivok` does not, and drops the same lines as 2.0.
+- **It applies only when the model is the first language.** `-l heb_rivok_lite+eng` gets the settings;
+  `-l eng+heb_rivok_lite` does not, and drops the same lines as 2.0 (checked for all four files).
 - **With 2.0, or any other model,** pass the two `-c` settings yourself.
 
 Measured with Tesseract 5.5.0 (Ubuntu 26.04) on tests from the Results below, each model against
