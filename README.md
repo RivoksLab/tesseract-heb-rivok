@@ -101,7 +101,7 @@ itself: 2.0 → 2.1. CER, lower is better; in brackets, lines that came back emp
 | test | heb_rivok (float) | heb_rivok (int8) | heb_rivok_lite (float) | heb_rivok_lite (int8) |
 |---|---:|---:|---:|---:|
 | Four old books, 1,087 lines, `--psm 7` | 13.40 → 2.78 (101 → 0) | 13.48 → 3.02 (101 → 0) | 13.99 → 4.84 (101 → 0) | 14.02 → 4.94 (101 → 0) |
-| … of which the vowelled Selichot 1885, 155 lines, `--psm 7` | 66.17 → 8.95 | | | |
+| … of which the vowelled Selichot 1885, 155 lines, `--psm 7` | 66.17 → 8.95 | 66.48 → 10.16 | 69.23 → 20.25 | 69.31 → 20.75 |
 | GlotOCR-bench Hebrew, clean images (`--psm 6`) | 11.05 → 10.24 | 10.85 → 10.03 | 13.72 → 12.98 | 13.17 → 12.42 |
 | GlotOCR-bench Hebrew, "old document" images (`--psm 6`) | 24.55 → 21.76 | 25.03 → 22.63 | 27.37 → 24.97 | 27.80 → 25.61 |
 | Four old books, 1,087 lines, `--psm 13` (as in Results) | 2.64 → 2.64 | 2.73 → 2.73 | 4.67 → 4.67 | 4.79 → 4.79 |
