@@ -1,6 +1,9 @@
 heb_rivok and heb_rivok_lite, Hebrew models for Tesseract OCR
 Copyright 2026 Rivok Labs
 
+If you use or redistribute this work, please keep this NOTICE and credit it, for example:
+  Uses heb_rivok by Rivok Labs (https://github.com/RivoksLab/tesseract-heb-rivok)
+
 heb_rivok is a fine-tuned derivative of the tessdata_best "script/Hebrew" model, and
 heb_rivok_lite of the tessdata_best "heb" model (https://github.com/tesseract-ocr/tessdata_best),
 Copyright Google, licensed under the Apache License, Version 2.0.

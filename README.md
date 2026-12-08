@@ -42,6 +42,18 @@ Two models, fine-tuned by [Rivok Labs](https://rivoklabs.com/?ref=readme-tessera
 - **`heb_rivok_lite`**: Hebrew and digits, with niqqud, fine-tuned from Google's `heb`
   (tessdata_best). About as fast as Ubuntu's `heb`; use it with `+eng` for English.
 
+## If you use this, please credit
+
+A line like this in your README, docs or About page is all we ask:
+
+```text
+Uses heb_rivok by Rivok Labs (https://github.com/RivoksLab/tesseract-heb-rivok)
+```
+
+To cite it in a paper, use [CITATION.cff](https://github.com/RivoksLab/tesseract-heb-rivok/blob/main/CITATION.cff)
+(GitHub's "Cite this repository" button reads it). Licences of what the models are built on:
+[Licence and credits](#licence-and-credits).
+
 ## Quick start
 
 ```bash
