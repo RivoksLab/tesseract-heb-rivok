@@ -155,8 +155,15 @@ were rebuilt from the same source lists as 1.0 (`../RECIPE.md`):
 - **Scans:** public domain, per each file's licence tag on Wikimedia Commons (`books.tsv`).
 - **Transcriptions:** Hebrew Wikisource, CC BY-SA 4.0. The Wikisource text quoted in `label_changes.tsv`
   is under the same licence, and so is the line dataset.
-- **Text sources:** Tanakh (MAM), CC BY-SA 4.0; Mishnah (Torat Emet) and Project Ben-Yehuda, public
-  domain; Hebrew Wikipedia, CC BY-SA 4.0; Dicta's model, CC BY 4.0.
+- **Text sources:** Tanakh (MAM), CC BY-SA 4.0; Mishnah (Torat Emet), CC BY-NC-SA 2.5 (next item);
+  Project Ben-Yehuda, public domain; Hebrew Wikipedia, CC BY-SA 4.0; Dicta's model, CC BY 4.0.
+- **Mishnah licence (corrected 8 Dec 2026):** earlier versions of this folder called the Torat Emet
+  Mishnah public domain. That label came from Sefaria's API, which listed the version "Torat Emet 357"
+  as Public Domain when we fetched it on 8 Nov 2026; Sefaria lists the same version as CC-BY-NC on
+  8 Dec 2026. Torat Emet's own terms (toratemetfreeware.com, contents/copyrights.html) put its books,
+  except those marked as from Wikisource, under CC BY-NC-SA 2.5, with no commercial use. Its text was
+  rendered into synthetic lines only: 3,134 of the 78,963 distinct lines `heb_rivok` trained on (4.0%)
+  and 2,083 of `heb_rivok_lite`'s 52,116 (4.0%).
 - **Fonts:** OFL-1.1, GPL with font exception, and the DejaVu licence (see `fonts.tsv`). Three Noto
   files whose download we did not record are in the dataset, under OFL-1.1.
 - **Code in this folder:** Apache-2.0, as the repository.

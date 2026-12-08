@@ -21,7 +21,10 @@ Version 2.0 was also trained on:
   validated Hebrew Wikisource transcriptions (CC BY-SA 4.0, Hebrew Wikisource contributors);
 - Miqra according to the Masorah (Hebrew Wikisource, CC BY-SA 4.0,
   https://en.wikisource.org/wiki/User:Dovi/Miqra_according_to_the_Masorah);
-- the Mishnah (Torat Emet, public domain) and Project Ben-Yehuda texts (public domain);
+- the Mishnah from Torat Emet (http://www.toratemetfreeware.com), fetched through Sefaria, under
+  Torat Emet's terms: CC BY-NC-SA 2.5, no commercial use (earlier versions of this file said
+  public domain; see training/v2/README.md);
+- Project Ben-Yehuda texts (public domain);
 - modern Hebrew text from Hebrew Wikipedia (CC BY-SA 4.0, Hebrew Wikipedia contributors), vowelled
   with dicta-il/dictabert-large-char-menaked (CC BY 4.0, Dicta).
 

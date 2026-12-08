@@ -313,7 +313,7 @@ Using these models in a project or product? We'd love to hear about it: open an 
 
 - **Licence:** Apache-2.0, the same as the models they are built on.
 - **Based on:** Google's tessdata_best `script/Hebrew` and `heb`, and the langdata_lstm training text, all Apache-2.0 (see `NOTICE`).
-- **Training text and images (2.0):** Hebrew Wikisource transcriptions (CC BY-SA 4.0) of public-domain scans on Wikimedia Commons; Miqra according to the Masorah (Hebrew Wikisource, CC BY-SA 4.0); Mishnah (Torat Emet, public domain); Project Ben-Yehuda (public domain); Hebrew Wikipedia (CC BY-SA 4.0), modern text vowelled with dicta-il/dictabert-large-char-menaked (CC BY 4.0). Full list: `training/v2/`.
+- **Training text and images (2.0):** Hebrew Wikisource transcriptions (CC BY-SA 4.0) of public-domain scans on Wikimedia Commons; Miqra according to the Masorah (Hebrew Wikisource, CC BY-SA 4.0); Mishnah (Torat Emet, CC BY-NC-SA 2.5, non-commercial; earlier versions of this README said public domain, see `training/v2/README.md`); Project Ben-Yehuda (public domain); Hebrew Wikipedia (CC BY-SA 4.0), modern text vowelled with dicta-il/dictabert-large-char-menaked (CC BY 4.0). Full list: `training/v2/`.
 - **Fonts:** used only to render training images (Google Fonts and SIL, OFL-1.1; Culmus, GPL-2.0 with font exception); no font is distributed here.
 - **Made by:** Rivok Labs. Contact: ronen@rivoklabs.com
 - **Credit:** If you use it, a credit or a link back to this repository is appreciated.
