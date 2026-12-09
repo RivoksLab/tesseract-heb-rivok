@@ -163,7 +163,11 @@ were rebuilt from the same source lists as 1.0 (`../RECIPE.md`):
   8 Dec 2026. Torat Emet's own terms (toratemetfreeware.com, contents/copyrights.html) put its books,
   except those marked as from Wikisource, under CC BY-NC-SA 2.5, with no commercial use. Its text was
   rendered into synthetic lines only: 3,134 of the 78,963 distinct lines `heb_rivok` trained on (4.0%)
-  and 2,083 of `heb_rivok_lite`'s 52,116 (4.0%).
+  and 2,083 of `heb_rivok_lite`'s 52,116 (4.0%). **Removed from the line dataset** on 9 Dec 2026 (revision `6578923`
+  deletes `synth_text/mishnah_toratemet_lines.txt.gz`; older revisions still hold it), so the dataset
+  is CC BY-SA 4.0 throughout. To rebuild 2.0 exactly, `train_v2.sh` remakes the file from Sefaria's files
+  (`fetch_v2_sources.py --only text`, sha256 in `text_sources.tsv`) with `synth/mishnah_lines.py`, which checks
+  the result against the sha256 of the file the models were trained with (4,187 lines, `0ed40b81…`).
 - **Fonts:** OFL-1.1, GPL with font exception, and the DejaVu licence (see `fonts.tsv`). Three Noto
   files whose download we did not record are in the dataset, under OFL-1.1.
 - **Code in this folder:** Apache-2.0, as the repository.

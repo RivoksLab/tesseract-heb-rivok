@@ -6,7 +6,9 @@
 # Before the first step:
 #   bash ../fetch_inputs.sh "$WORK"                    langdata_lstm files and word lists (the 1.0 inputs)
 #   git clone https://huggingface.co/datasets/Rivok/tesseract-heb-rivok-v2-lines "$DATASET"   (git-lfs)
-#   python3 -I fetch_v2_sources.py --out "$WORK/v2_sources" --only fonts
+#   python3 -I fetch_v2_sources.py --out "$WORK/v2_sources" --only fonts,text
+#     (text: the Mishnah's Sefaria files. The dataset dropped synth_text/mishnah_toratemet_lines.txt.gz on 9 Dec 2026,
+#     because Torat Emet's text is CC BY-NC-SA 2.5; step synth rebuilds it with synth/mishnah_lines.py, checked by sha256.)
 #   python3 -I synth/collect_fonts.py "$WORK/v2_sources" "$DATASET" "$WORK/fonts_v2"
 # The real lines come from the dataset (pool/); lines/build_lines.py rebuilds them from the scans.
 #
@@ -61,6 +63,9 @@ log() { echo "== $(date '+%F %T') $*"; }
 step_synth() {
   mkdir -p "$TEXT"
   for f in "$DATASET"/synth_text/*.txt.gz; do gunzip -c "$f" > "$TEXT/$(basename "$f" .gz)"; done
+  # revisions of the dataset from 9 Dec 2026 (6578923) on lack the Mishnah lines (non-commercial licence): rebuild them
+  [ -f "$TEXT/mishnah_toratemet_lines.txt" ] ||
+    $PYTHON "$HERE/synth/mishnah_lines.py" "${V2_SOURCES:-$WORK/v2_sources}/text/mishnah" "$TEXT/mishnah_toratemet_lines.txt"
   # shellcheck disable=SC2086
   $GEN --n 61000 --seed 2026111 --jobs "$JOBS" $VOWELLED
 }
