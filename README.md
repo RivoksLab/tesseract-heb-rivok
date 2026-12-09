@@ -55,7 +55,9 @@ Uses heb_rivok by Rivok Labs (https://github.com/RivoksLab/tesseract-heb-rivok)
 ```
 
 To cite it in a paper, use [CITATION.cff](https://github.com/RivoksLab/tesseract-heb-rivok/blob/main/CITATION.cff)
-(GitHub's "Cite this repository" button reads it). Licences of what the models are built on:
+(GitHub's "Cite this repository" button reads it). DOI (all versions):
+[10.5281/zenodo.24981733](https://doi.org/10.5281/zenodo.24981733); version 2.2:
+[10.5281/zenodo.25024055](https://doi.org/10.5281/zenodo.25024055). Licences of what the models are built on:
 [Licence and credits](#licence-and-credits).
 
 ## Quick start

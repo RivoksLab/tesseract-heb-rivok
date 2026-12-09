@@ -8,6 +8,14 @@ authors:
 repository-code: "https://github.com/RivoksLab/tesseract-heb-rivok"
 url: "https://huggingface.co/Rivok/tesseract-heb-rivok"
 license: CC-BY-SA-4.0
+doi: "10.5281/zenodo.24981733"
+identifiers:
+  - type: doi
+    value: "10.5281/zenodo.24981733"
+    description: "Concept DOI: all versions, resolves to the latest"
+  - type: doi
+    value: "10.5281/zenodo.25024055"
+    description: "Version 2.2"
 version: "2.2"
 date-released: "2026-12-09"
 keywords:
