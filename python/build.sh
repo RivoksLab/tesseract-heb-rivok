@@ -9,7 +9,7 @@ mkdir -p src/tesseract_heb_rivok/tessdata
 for m in heb_rivok heb_rivok_lite; do
   cp ../tessdata/$m.traineddata src/tesseract_heb_rivok/tessdata/
 done
-cp ../LICENSE ../NOTICE .
+cp ../LICENSE ../LICENSE-CC-BY-SA-4.0 ../NOTICE .
 "$PY" - <<'EOF'
 import hashlib, pathlib, sys
 sys.path.insert(0, "src")

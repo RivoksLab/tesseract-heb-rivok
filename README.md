@@ -1,5 +1,5 @@
 ---
-license: apache-2.0
+license: cc-by-sa-4.0
 pipeline_tag: image-to-text
 language:
   - he
@@ -15,14 +15,18 @@ tags:
 
 # heb_rivok: better Hebrew models for Tesseract
 
-**[Article with examples](https://rivoklabs.com/research/tesseract-hebrew?ref=readme-tesseract)** · [Hebrew OCR benchmark: 11 free engines compared](https://rivoklabs.com/research/hebrew-ocr-benchmark?ref=readme-tesseract) · [GitHub release](https://github.com/RivoksLab/tesseract-heb-rivok/releases/tag/v2.1) · [Hugging Face](https://huggingface.co/Rivok/tesseract-heb-rivok)
+**[Article with examples](https://rivoklabs.com/research/tesseract-hebrew?ref=readme-tesseract)** · [Hebrew OCR benchmark: 11 free engines compared](https://rivoklabs.com/research/hebrew-ocr-benchmark?ref=readme-tesseract) · [GitHub release](https://github.com/RivoksLab/tesseract-heb-rivok/releases/tag/v2.2) · [Hugging Face](https://huggingface.co/Rivok/tesseract-heb-rivok)
 
 heb_rivok makes Tesseract 5 read printed Hebrew better, with nothing new to install: each model is
 one file that you copy next to Tesseract's own, and it works wherever Tesseract does, OCRmyPDF and
 Paperless-ngx included. It is for anyone who runs Tesseract on Hebrew: modern documents, old books
 and vowelled text (niqqud).
 
-**Version 2.1** (2026-12-10) keeps lines that Tesseract used to throw away before the model saw
+**Version 2.2** (2026-12-09) is retrained without the Mishnah text of 2.0 and 2.1, whose licence
+(Torat Emet, CC BY-NC-SA 2.5) does not allow commercial use, and is released under **CC BY-SA 4.0**, the
+licence of most of its training text. It reads like 2.1, with 2.1's built-in settings. See [Version 2.2](#version-22).
+
+**Version 2.1** (2026-12-08; non-commercial licence, see [Licence and credits](#licence-and-credits)) keeps lines that Tesseract used to throw away before the model saw
 them: lines dense with vowel marks, as in prayer books, the Bible and poetry. Tesseract's noise
 filter takes such lines for specks; 2.1 turns it off inside the model file, so `-l heb_rivok` is all
 it takes. The network is the same as 2.0's. On the vowelled 1885 Selichot, read line by line
@@ -79,20 +83,69 @@ Or with pip: `pip install tesseract-heb-rivok`, then
   pages, `+eng` wrote Latin letters over vowelled lines in our test.
 - **Line crops:** use `--psm 13` for crops that hold one line (see Limits).
 
-| file (2.1) | size | use | SHA-256 |
+| file (2.2) | size | use | SHA-256 |
 |---|---:|---|---|
-| `tessdata/heb_rivok.traineddata` | 5.7 MB | recognition (int8) | `18a701d0b4c34d09350f977e6e273ef509395f256cdef10f22ac8c2842622cad` |
-| `tessdata/heb_rivok_lite.traineddata` | 3.5 MB | recognition (int8), with `+eng` | `c349313a2b8cf99731998527678bcf35774f15ad4903e0a08283e32c9d992de2` |
-| `tessdata_best/heb_rivok.traineddata` | 12.4 MB | the most accurate (float); further fine-tuning | `cd408839e5d1a3ac81b0dbd298c25be93f4fc3640110e4a09afcfe83c9a0ec98` |
-| `tessdata_best/heb_rivok_lite.traineddata` | 6.1 MB | further fine-tuning (float) | `821d6cd6209fa6ce72d733b9eda9ef435bd30cac08845f66c04b27818805679e` |
+| `tessdata/heb_rivok.traineddata` | 5.7 MB | recognition (int8) | `48119fd81f779b3644103b5726f7e08bedfd33cc7f34fa33e13d8cc13ec56d3e` |
+| `tessdata/heb_rivok_lite.traineddata` | 3.5 MB | recognition (int8), with `+eng` | `d606c41338b838c6c7b43a4659c64b497d6b27125894808735cdd4c2df242840` |
+| `tessdata_best/heb_rivok.traineddata` | 12.4 MB | the most accurate (float); further fine-tuning | `b4d3bcfc235a0ea28d911f7f91d1f822a849e324070352eac9ed1c051fbc03af` |
+| `tessdata_best/heb_rivok_lite.traineddata` | 6.1 MB | further fine-tuning (float) | `231e7e2e4785ba69a2e44b12e0ea3ae1da76deecf68821d335be33f81ade48fb` |
 
-The 2.0 files stay available, unchanged, on the [v2.0 release](https://github.com/RivoksLab/tesseract-heb-rivok/releases/tag/v2.0)
-(SHA-256 under [Changes](#changes)). For fine-tuning, 2.0 and 2.1 are the same network.
+The 2.0 and 2.1 files stay available, unchanged, on the [v2.0](https://github.com/RivoksLab/tesseract-heb-rivok/releases/tag/v2.0)
+and [v2.1](https://github.com/RivoksLab/tesseract-heb-rivok/releases/tag/v2.1) releases (SHA-256 under
+[Changes](#changes)). For fine-tuning, 2.0 and 2.1 are the same network; 2.2 is a different one.
 
 The float `heb_rivok` reads vowels a little better than the int8 file (below) at about 1.3× its time
 per line. Use either with `-l heb_rivok`; put the one you want in your tessdata folder.
 
+## Version 2.2
+
+2.0 and 2.1 were trained partly on the Mishnah as published by Torat Emet. We first listed that text as
+public domain; Torat Emet's own terms put it under CC BY-NC-SA 2.5, which does not allow commercial use
+(`training/v2/README.md`). 2.2 is trained without it:
+
+- **Same recipe as 2.0, one source fewer.** `training/v2/train_2.2.sh` is `train_v2.sh` with the Mishnah
+  left out and its weight in the vowelled mix (3) given to the Project Ben-Yehuda texts (public domain,
+  4 → 7), so vowelled lines keep the same share. Like 2.0, it starts from the 1.0 models, not from 2.0.
+  The Mishnah was 3,134 of the 78,963 distinct lines `heb_rivok` 2.0 trained on (4.0%).
+- **2.1's settings are built in** (the noise filter off; see [Version 2.1](#version-21)).
+- **Licence: CC BY-SA 4.0** (`LICENSE-CC-BY-SA-4.0`). Most of the training text is CC BY-SA 4.0 (Hebrew
+  Wikisource, Miqra according to the Masorah, Hebrew Wikipedia), so 2.2 is released under the same
+  licence, with the credits in `NOTICE`. If you share the model files, or a model trained from them,
+  keep that licence and the credits. The code in this repository stays Apache-2.0. 2.0 and 2.1 are now
+  offered under CC BY-NC-SA 4.0 (non-commercial); see [Licence and credits](#licence-and-credits).
+- **Not a byte-for-byte rebuild.** Tesseract's training is not bit-identical from one machine to another,
+  so 2.2 is a new training run, not 2.0 minus a file. Its released files are averages of the last
+  8 (`heb_rivok`) and 6 (`heb_rivok_lite`) checkpoints, as in 2.0, with no choice made on development
+  scores. `training/2.2/build_2.2.sh` turns the trained files into the released ones (it changes only the
+  version string).
+
+Measured with Tesseract 5.5.5, `--psm 7`, one line per image, 2.1 → 2.2, each file against the 2.1 file of
+the same kind. CER as printed / with vowel marks removed; in brackets, the 95% interval of the difference
+(as printed), resampling whole pages.
+
+| test | heb_rivok (int8) | difference | heb_rivok_lite (int8) | difference |
+|---|---:|---:|---:|---:|
+| Four old books, 1,087 lines | 2.82 / 1.77 → 2.81 / 1.77 | −0.02 [−0.10..+0.05] | 4.74 / 2.38 → 4.74 / 2.42 | −0.00 [−0.14..+0.14] |
+| … of which the vowelled Selichot 1885, 155 lines | 9.00 / 4.39 → 8.77 / 4.26 | −0.22 [−0.55..+0.11] | 19.64 / 9.43 → 19.45 / 9.62 | −0.19 [−0.89..+0.54] |
+| Milhamot Hashem 1923 (the dataset's development lines), 1,494 lines | 2.80 / 2.70 → 3.06 / 2.95 | +0.26 [+0.20..+0.33] | 2.39 / 2.34 → 2.39 / 2.32 | +0.00 [−0.06..+0.05] |
+| A vowelled 19th-century prayer book (development lines), 281 lines | 64.56 / 1.81 → 64.57 / 1.91 | +0.01 [−0.21..+0.28] | 59.45 / 6.12 → 59.19 / 6.14 | −0.26 [−0.83..+0.35] |
+| [HaZefira](https://github.com/omilab/historical_press) newspaper, 1874/1887: 4,013 lines | 4.81 / 4.69 → 4.88 / 4.75 | +0.07 [+0.01..+0.14] | 6.61 / 6.48 → 6.53 / 6.40 | −0.07 [−0.19..+0.02] |
+
+- **Float files,** difference as printed: `heb_rivok` old books +0.02 [−0.06..+0.09], Selichot +0.01,
+  Milhamot +0.22 [+0.17..+0.28]; `heb_rivok_lite` old books −0.05 [−0.15..+0.05], Selichot −0.47
+  [−0.84..−0.04], Milhamot +0.07 [+0.02..+0.13].
+- **The prayer book's as-printed numbers** (about 60%) come from the vowel marks in its reference text; read
+  the column without marks there.
+- **GlotOCR-bench Hebrew** (`--psm 6`, Tesseract 5.5.0, as in [Version 2.1](#version-21); mean CER, 100 lines;
+  in brackets, the 95% interval of the difference, resampling lines): `heb_rivok` clean images 10.03 → 10.08
+  (+0.05 [−0.37..+0.45]), "old document" images 22.63 → 23.18 (+0.55 [−0.01..+1.13]); `heb_rivok_lite` clean
+  12.42 → 12.73 (+0.32 [−0.12..+0.78]), "old document" 25.61 → 26.25 (+0.64 [−0.08..+1.35]).
+- **Not rerun with 2.2:** the [Results](#results) below (2.0), HaZefira pages, and the private line sets.
+
 ## Version 2.1
+
+**Licence:** 2.0 and 2.1 are offered under CC BY-NC-SA 4.0 (non-commercial); for
+commercial use, use 2.2. See [Licence and credits](#licence-and-credits).
 
 Before the model reads anything, Tesseract analyses the page, and one step of that, a noise filter,
 removes rows of small specks. A line dense with vowel marks (niqqud) and cantillation looks like
@@ -277,15 +330,16 @@ whole pages read by Ubuntu's `heb` and by `heb_rivok`, default settings.
 
 - **Fine-tuning only.** Tesseract's `lstmtraining` continued training the 1.0 models (themselves fine-tuned from Google's) at learning rate 1e-4, on a CPU: about 4.5 hours for `heb_rivok` and 2 hours for the lite model. The released files are averages of the weights of the last training checkpoints, chosen on held-out development pages.
 - **Real lines (new in 2.0):** 15,663 printed lines for `heb_rivok` and 14,291 for `heb_rivok_lite`, drawn from a pool of about 24,600 lines from public-domain Hebrew books of the 19th and early 20th century (scans on Wikimedia Commons, proofread Hebrew Wikisource transcriptions), cleaned of modernised spellings. The test books were kept out.
-- **Synthetic lines:** modern documents, Hebrew with English (for `heb_rivok`), vowelled text (Tanakh, Mishnah, Project Ben-Yehuda, and modern text vowelled with Dicta's model), look-alike letters, signs and document numbers, rendered in about 165 open fonts and damaged to look scanned, faxed, faded or photographed.
+- **Synthetic lines:** modern documents, Hebrew with English (for `heb_rivok`), vowelled text (Tanakh, Mishnah in 2.0 and 2.1 only, Project Ben-Yehuda, and modern text vowelled with Dicta's model), look-alike letters, signs and document numbers, rendered in about 165 open fonts and damaged to look scanned, faxed, faded or photographed.
 - **Character list:** 2.0 adds hataf vowels, qubuts, qamats qatan, meteg and rafe; the lite model also gains tsere, holam and the shin/sin dots it lacked.
 - **Dictionary:** both models keep Tesseract's word, punctuation and number lists, built from langdata_lstm as in 1.0: for `heb_rivok`, the Hebrew word list plus the 150,000 most frequent English words; for the lite model, the Hebrew lists. 2.0 adds only the words that carry its new marks.
-- **Want the details?** Everything 2.0 was trained on is public. `training/v2/` lists every document and source file, with a script that downloads them, and `train_v2.sh` repeats the training step by step. The lines, training lists and checkpoints are in the dataset [Rivok/tesseract-heb-rivok-v2-lines](https://huggingface.co/datasets/Rivok/tesseract-heb-rivok-v2-lines); from them, the released files rebuild byte for byte. The 1.0 recipe is in `training/`.
+- **Want the details?** Everything 2.0 was trained on is public. `training/v2/` lists every document and source file, with a script that downloads them, and `train_v2.sh` repeats the training step by step. The lines, training lists and checkpoints are in the dataset [Rivok/tesseract-heb-rivok-v2-lines](https://huggingface.co/datasets/Rivok/tesseract-heb-rivok-v2-lines); from them, the released files rebuild byte for byte. The 1.0 recipe is in `training/`. 2.2: `training/v2/train_2.2.sh` and `training/2.2/` (see [Version 2.2](#version-22)).
 
 ## Changes
 
-- **2.1** (2026-12-10): a built-in config turns off Tesseract's noise filter (`textord_noise_rejwords 0`, `textord_noise_rejrows 0`), which dropped lines dense with vowel marks; applies when the model is the first language. The network, character list and word lists are unchanged from 2.0. See [Version 2.1](#version-21).
-- **2.0** (2026-11-13): both models retrained with real old-print lines and much more vowelled text. Old print and niqqud are far better (`heb_rivok` 1.0 → 2.0, int8: four old books 8.1% → 2.7%, HaZefira lines 9.9% → 4.8%, Selichot vowel marks read 50% → 82%); modern documents are about the same. New characters: hataf vowels, qubuts, qamats qatan, meteg, rafe (and, in the lite model, tsere, holam and the shin/sin dots). The float `heb_rivok` is now offered for recognition too. Known regression: two of the seven example documents lose a few characters (Examples).
+- **2.2** (2026-12-09): both models retrained without the Torat Emet Mishnah (CC BY-NC-SA 2.5); its share of the vowelled lines went to Project Ben-Yehuda texts. 2.1's built-in settings kept. Licence CC BY-SA 4.0. Within 0.7 points of 2.1 on every test we reran (old books, Selichot, HaZefira, GlotOCR). See [Version 2.2](#version-22).
+- **2.1** (2026-12-08): a built-in config turns off Tesseract's noise filter (`textord_noise_rejwords 0`, `textord_noise_rejrows 0`), which dropped lines dense with vowel marks; applies when the model is the first language. The network, character list and word lists are unchanged from 2.0. See [Version 2.1](#version-21). Offered under CC BY-NC-SA 4.0, non-commercial (see [Licence and credits](#licence-and-credits)).
+- **2.0** (2026-11-13): both models retrained with real old-print lines and much more vowelled text. Old print and niqqud are far better (`heb_rivok` 1.0 → 2.0, int8: four old books 8.1% → 2.7%, HaZefira lines 9.9% → 4.8%, Selichot vowel marks read 50% → 82%); modern documents are about the same. New characters: hataf vowels, qubuts, qamats qatan, meteg, rafe (and, in the lite model, tsere, holam and the shin/sin dots). The float `heb_rivok` is now offered for recognition too. Known regression: two of the seven example documents lose a few characters (Examples). Offered under CC BY-NC-SA 4.0, non-commercial (see [Licence and credits](#licence-and-credits)).
 - **1.0.1** (2026-11-07): `heb_rivok` lays pages out right to left, so pages with columns come out in the right order (see Limits). Only its character list changed.
 - **1.0** (2026-11-07): first release.
 
@@ -294,6 +348,12 @@ whole pages read by Ubuntu's `heb` and by `heb_rivok`, default settings.
 `tessdata/heb_rivok_lite` `59da073ad0bca9449fa5a965996e49d0e2bee3c17e8b0b4e2769d67a7ce34c40`,
 `tessdata_best/heb_rivok` `673a4193be1f77565942a69480f3c28c7de9633f25f1fa318162f18fa258ba1b`,
 `tessdata_best/heb_rivok_lite` `3e70e4bdaac955add0cf25f4666ece244795cf7d523f4a4d3dfe52fa1b8b13d5`.
+
+2.1 files ([v2.1 release](https://github.com/RivoksLab/tesseract-heb-rivok/releases/tag/v2.1)), SHA-256:
+`tessdata/heb_rivok` `18a701d0b4c34d09350f977e6e273ef509395f256cdef10f22ac8c2842622cad`,
+`tessdata/heb_rivok_lite` `c349313a2b8cf99731998527678bcf35774f15ad4903e0a08283e32c9d992de2`,
+`tessdata_best/heb_rivok` `cd408839e5d1a3ac81b0dbd298c25be93f4fc3640110e4a09afcfe83c9a0ec98`,
+`tessdata_best/heb_rivok_lite` `821d6cd6209fa6ce72d733b9eda9ef435bd30cac08845f66c04b27818805679e`.
 
 ## Used by
 
@@ -311,9 +371,14 @@ Using these models in a project or product? We'd love to hear about it: open an 
 
 ## Licence and credits
 
-- **Licence:** Apache-2.0, the same as the models they are built on.
+- **Licence of the models, by version:**
+  - **2.2:** CC BY-SA 4.0 (`LICENSE-CC-BY-SA-4.0`), with the credits in `NOTICE`. Commercial use is allowed.
+  - **2.0 and 2.1: CC BY-NC-SA 4.0, non-commercial** ([licence](https://creativecommons.org/licenses/by-nc-sa/4.0/)). They were first released under Apache-2.0 (2.0 on 2026-11-13, 2.1 on 2026-12-08), which was a mistake. They were trained partly on the Mishnah as published by Torat Emet, whose terms (CC BY-NC-SA 2.5) do not allow commercial use and which we had wrongly listed as public domain, and on CC BY-SA 4.0 text (Hebrew Wikisource, Miqra according to the Masorah, Hebrew Wikipedia). The files are unchanged (same SHA-256). **For commercial use, use 2.2**, which reads the same and is trained without the Mishnah.
+  - **1.0 and 1.0.1:** Apache-2.0. They were trained only from Google's Apache-2.0 models and langdata_lstm text, on rendered images.
+  - **Code** in this repository (training, evaluation, examples, the pip package's code): Apache-2.0 (`LICENSE`).
 - **Based on:** Google's tessdata_best `script/Hebrew` and `heb`, and the langdata_lstm training text, all Apache-2.0 (see `NOTICE`).
-- **Training text and images (2.0):** Hebrew Wikisource transcriptions (CC BY-SA 4.0) of public-domain scans on Wikimedia Commons; Miqra according to the Masorah (Hebrew Wikisource, CC BY-SA 4.0); Mishnah (Torat Emet, CC BY-NC-SA 2.5, non-commercial; earlier versions of this README said public domain, see `training/v2/README.md`); Project Ben-Yehuda (public domain); Hebrew Wikipedia (CC BY-SA 4.0), modern text vowelled with dicta-il/dictabert-large-char-menaked (CC BY 4.0). Full list: `training/v2/`.
+- **Training text and images (2.2):** Hebrew Wikisource transcriptions (CC BY-SA 4.0) of public-domain scans on Wikimedia Commons; Miqra according to the Masorah (Hebrew Wikisource, CC BY-SA 4.0); Project Ben-Yehuda (public domain); Hebrew Wikipedia (CC BY-SA 4.0), modern text vowelled with dicta-il/dictabert-large-char-menaked (CC BY 4.0). No Mishnah.
+- **Training text and images (2.0 and 2.1):** Hebrew Wikisource transcriptions (CC BY-SA 4.0) of public-domain scans on Wikimedia Commons; Miqra according to the Masorah (Hebrew Wikisource, CC BY-SA 4.0); Mishnah (Torat Emet, CC BY-NC-SA 2.5, non-commercial; earlier versions of this README said public domain, see `training/v2/README.md`); Project Ben-Yehuda (public domain); Hebrew Wikipedia (CC BY-SA 4.0), modern text vowelled with dicta-il/dictabert-large-char-menaked (CC BY 4.0). Full list: `training/v2/`.
 - **Fonts:** used only to render training images (Google Fonts and SIL, OFL-1.1; Culmus, GPL-2.0 with font exception); no font is distributed here.
 - **Made by:** Rivok Labs. Contact: ronen@rivoklabs.com
 - **Credit:** If you use it, a credit or a link back to this repository is appreciated.

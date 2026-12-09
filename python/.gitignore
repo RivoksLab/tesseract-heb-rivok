@@ -1,6 +1,7 @@
 # filled by build.sh from ../tessdata, ../LICENSE and ../NOTICE
 src/tesseract_heb_rivok/tessdata/
 /LICENSE
+/LICENSE-CC-BY-SA-4.0
 /NOTICE
 dist/
 build/

@@ -12,10 +12,15 @@ pip install tesseract-heb-rivok
 
 | model | for | version |
 |---|---|---|
-| `heb_rivok` | Hebrew documents with English words and numbers, old print and niqqud. English is in the model, so no `+eng` | 2.1 |
-| `heb_rivok_lite` | Hebrew and niqqud, about as fast as the standard `heb` model; add `+eng` for English | 2.1 |
+| `heb_rivok` | Hebrew documents with English words and numbers, old print and niqqud. English is in the model, so no `+eng` | 2.2 |
+| `heb_rivok_lite` | Hebrew and niqqud, about as fast as Ubuntu's `heb`; add `+eng` for English | 2.2 |
 
-**New in 2.1 (package 2.1.0):** the models turn off Tesseract's noise filter, which threw away lines
+**New in 2.2 (package 2.2.0):** both models are retrained without the Mishnah text of 2.0 and 2.1
+(Torat Emet, CC BY-NC-SA 2.5, no commercial use) and released under **CC BY-SA 4.0**. They read like
+2.1 (within 0.7 points on our tests) and keep 2.1's built-in settings. Details:
+[Version 2.2](https://github.com/RivoksLab/tesseract-heb-rivok#version-22).
+
+**In 2.1 (package 2.1.0):** the models turn off Tesseract's noise filter, which threw away lines
 dense with vowel marks (prayer books, the Bible, poetry) before the model saw them. The settings are
 built into the files and apply when our model is the first language: `-l heb_rivok_lite+eng`, not
 `eng+heb_rivok_lite`. The network is the same as 2.0's. On the vowelled 1885 Selichot, read line by
@@ -93,7 +98,8 @@ not an int8 copy of tessdata_best.
 
 The table was measured with 2.0. With 2.1, only the GlotOCR row changes among the tests we reran
 (heb_rivok 10.0%, heb_rivok_lite 12.4%; GlotOCR runs at `--psm 6`, where Tesseract's noise filter
-works); we did not rerun HaZefira or the 150 private crops.
+works); we did not rerun HaZefira or the 150 private crops. 2.2 was measured against 2.1 on line tests only
+(see the model card); these rows were not rerun with it.
 
 Google's `heb` can output only 6 vowel marks (shva, hiriq, segol, patah, qamats, dagesh), so most of
 the lite model's vowel gain is marks it cannot write at all, not marks it misreads.
@@ -108,9 +114,12 @@ rerun those numbers.
 
 | file | SHA-256 |
 |---|---|
-| `heb_rivok.traineddata` (5.7 MB) | `18a701d0b4c34d09350f977e6e273ef509395f256cdef10f22ac8c2842622cad` |
-| `heb_rivok_lite.traineddata` (3.5 MB) | `c349313a2b8cf99731998527678bcf35774f15ad4903e0a08283e32c9d992de2` |
+| `heb_rivok.traineddata` (5.7 MB) | `48119fd81f779b3644103b5726f7e08bedfd33cc7f34fa33e13d8cc13ec56d3e` |
+| `heb_rivok_lite.traineddata` (3.5 MB) | `d606c41338b838c6c7b43a4659c64b497d6b27125894808735cdd4c2df242840` |
 
 ## Licence
 
-Apache-2.0, like the tessdata_best models and langdata_lstm text they are built on.
+The model files (2.2) are licensed CC BY-SA 4.0 (`LICENSE-CC-BY-SA-4.0`), with the credits in `NOTICE`:
+if you share them, or a model trained from them, keep that licence and the credits. The package's
+code is Apache-2.0 (`LICENSE`). Package versions 2.0.0 to 2.1.0 ship the 2.0 and 2.1 models, which are offered under CC BY-NC-SA 4.0
+(non-commercial); for commercial use, install 2.2.0 or later.

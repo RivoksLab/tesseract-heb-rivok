@@ -7,9 +7,11 @@ authors:
     website: "https://rivoklabs.com"
 repository-code: "https://github.com/RivoksLab/tesseract-heb-rivok"
 url: "https://huggingface.co/Rivok/tesseract-heb-rivok"
-license: Apache-2.0
-version: "2.1"
-date-released: "2026-12-10"
+license:
+  - CC-BY-SA-4.0
+  - Apache-2.0
+version: "2.2"
+date-released: "2026-12-09"
 keywords:
   - Hebrew
   - OCR
@@ -20,6 +22,6 @@ keywords:
 abstract: >-
   Two drop-in Tesseract 5 models for printed Hebrew, including old print and niqqud, fine-tuned
   from Google's tessdata_best models: heb_rivok (Hebrew, English and digits, from script/Hebrew)
-  and heb_rivok_lite (Hebrew and digits, from heb). Version 2.1 builds into both files a
-  configuration that turns off Tesseract's noise filter, so lines dense with vowel marks are no
-  longer dropped; the networks are those of 2.0.
+  and heb_rivok_lite (Hebrew and digits, from heb). Version 2.2 retrains both without the Torat
+  Emet Mishnah (non-commercial licence), keeps 2.1's built-in configuration that turns off
+  Tesseract's noise filter, and is released under CC BY-SA 4.0 (the code: Apache-2.0).

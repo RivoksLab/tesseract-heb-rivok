@@ -30,6 +30,32 @@ Version 2.0 was also trained on:
 
 Version 2.1 is version 2.0 with a built-in configuration (training/2.1/); it adds no training data.
 
+Version 2.2 (heb_rivok 2.2 and heb_rivok_lite 2.2) is licensed under the Creative Commons
+Attribution-ShareAlike 4.0 International licence (CC BY-SA 4.0; full text in LICENSE-CC-BY-SA-4.0,
+https://creativecommons.org/licenses/by-sa/4.0/). If you share these model files, or a model
+trained from them, keep this licence and the credits below. Version 2.2 was retrained from the
+1.0 models with the 2.0 recipe, without the Torat Emet Mishnah, and was trained on:
+- printed lines from public-domain books scanned on Wikimedia Commons, labelled with their
+  validated Hebrew Wikisource transcriptions (CC BY-SA 4.0, Hebrew Wikisource contributors,
+  https://he.wikisource.org);
+- Miqra according to the Masorah (Hebrew Wikisource, CC BY-SA 4.0,
+  https://en.wikisource.org/wiki/User:Dovi/Miqra_according_to_the_Masorah);
+- Project Ben-Yehuda texts (public domain, https://benyehuda.org);
+- modern Hebrew text from Hebrew Wikipedia (CC BY-SA 4.0, Hebrew Wikipedia contributors,
+  https://he.wikipedia.org), vowelled with dicta-il/dictabert-large-char-menaked
+  (CC BY 4.0, Dicta, https://huggingface.co/dicta-il/dictabert-large-char-menaked);
+- the langdata_lstm text and word lists and the tessdata_best start models named above
+  (Apache License 2.0, Google).
+It contains the built-in configuration of version 2.1. Changes made: fine-tuning of the
+tessdata_best models on the material above (see README.md, "Version 2.2", and training/).
+Versions 1.0 and 1.0.1 are licensed under the Apache License, Version 2.0.
+Versions 2.0 and 2.1 are offered under the Creative Commons
+Attribution-NonCommercial-ShareAlike 4.0 International licence (CC BY-NC-SA 4.0,
+https://creativecommons.org/licenses/by-nc-sa/4.0/), no commercial use. They were first released
+under the Apache License, Version 2.0, in error: they were trained partly on the Torat Emet Mishnah
+(CC BY-NC-SA 2.5) and on CC BY-SA 4.0 text. Their files are unchanged. For commercial use, use 2.2.
+The code in this repository is licensed under the Apache License, Version 2.0 (LICENSE).
+
 The exact documents and source files are listed in training/v2/. The training lines themselves
 are published as the dataset Rivok/tesseract-heb-rivok-v2-lines on Hugging Face (CC BY-SA 4.0,
 with the credits above).
