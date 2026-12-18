@@ -367,6 +367,11 @@ whole pages read by Ubuntu's `heb` and by `heb_rivok`, default settings.
 - [**Otzar Seforim**](https://github.com/dakulefsky/PDF) ([live app](https://dakulefsky.github.io/PDF/)):
   a browser PDF reader for studying seforim. Its Hebrew OCR runs `heb_rivok` in the browser with
   tesseract.js.
+- [**Sefer OCR**](https://github.com/gav1256/sefer-scanner), the OCR and layout engine behind
+  [Preserved Translations](https://github.com/gav1256/Preserved-Translations): it reads scanned
+  sefarim, Talmud pages and Chumash with Rashi into text with its reading order and commentary
+  streams. `heb_rivok` is its default Hebrew model, downloaded from a pinned release and checked
+  against its SHA-256 ([pull request](https://github.com/gav1256/sefer-scanner/pull/6)).
 
 Using these models in a project or product? We'd love to hear about it: open an issue or write to
 [ronen@rivoklabs.com](mailto:ronen@rivoklabs.com), and we'll add you here.
