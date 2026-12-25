@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Example pages for the heb_rivok web page and model card.
 
-Seven short documents whose text we wrote for this purpose, set in fonts the model never saw
+Seven short documents whose text we wrote for this purpose, set in fonts that heb_rivok 1.0 never saw
 in training, damaged to look scanned, faxed, photocopied or photographed, then read as whole
 pages with Tesseract's default page mode (psm 3) by each model. Every line is kept and shown:
 nothing is picked after seeing the results.
@@ -13,8 +13,9 @@ FONT_DIR holds (file names as used here):
                                                    ofl/ibmplexsanshebrew/IBMPlexSansHebrew-Regular.ttf)
   bonanova_BonaNova-Regular.ttf                    Bona Nova, SIL OFL (google/fonts ofl/bonanova/)
   MiriamCLM-Book.otf, SimpleCLM-Medium.ttf, FrankRuehlCLM-Medium.otf, NachlieliCLM-Light.otf,
-  DavidCLM-Medium.otf                              Culmus, GPL-2 with font exception (Debian/Ubuntu
-                                                   package fonts-culmus 0.140, /usr/share/fonts/truetype/culmus/)
+  DavidCLM-Medium.otf                              Culmus, GPL-2; only Simple and Frank Ruehl Medium
+                                                   have the font exception (Debian/Ubuntu package
+                                                   fonts-culmus 0.140, /usr/share/fonts/truetype/culmus/)
 Models: heb_rivok and heb_rivok_lite from ../tessdata; Ubuntu's heb and eng from Tesseract's own
 tessdata folder (apt install tesseract-ocr-heb tesseract-ocr-eng; --system-tessdata to point
 elsewhere). --stock adds Google's other Hebrew models (rows whose file is missing are skipped):
