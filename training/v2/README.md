@@ -168,7 +168,7 @@ were rebuilt from the same source lists as 1.0 (`../RECIPE.md`):
   is CC BY-SA 4.0 throughout. To rebuild 2.0 exactly, `train_v2.sh` remakes the file from Sefaria's files
   (`fetch_v2_sources.py --only text`, sha256 in `text_sources.tsv`) with `synth/mishnah_lines.py`, which checks
   the result against the sha256 of the file the models were trained with (4,187 lines, `0ed40b81…`).
-- **Fonts:** OFL-1.1, GPL (28 Culmus files without the font exception, the others with it) and the DejaVu licence (see `fonts.tsv`). Three Noto
+- **Fonts:** OFL-1.1, GPL (29 Culmus files without the font exception, the others with it) and the DejaVu licence (see `fonts.tsv`). Three Noto
   files whose download we did not record are in the dataset, under OFL-1.1.
 - **Code in this folder:** Apache-2.0, as the repository.
 
